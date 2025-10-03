@@ -2,12 +2,6 @@ import React, { useContext } from "react";
 import TaskContext from "../context/TaskContext";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-// type Todo = {
-//   id: number;
-//   task: string;
-//   completed: boolean;
-// };
-
 const TodoList: React.FC = () => {
   const {
     todos,
@@ -23,67 +17,6 @@ const TodoList: React.FC = () => {
     editingText,
     setEditingText,
   } = useContext(TaskContext);
-
-
-  // const [todos, setTodos] = useState<Todo[]>([
-  //   // { id: 1, task: "buy milk", completed: false },
-  //   // { id: 2, task: "buy eggs", completed: false },
-  //   // { id: 3, task: "Finish Homework", completed: false },
-  //   // { id: 4, task: "Finish Homework", completed: false },
-  // ]);
-  // const [newTask, setNewTask] = useState<string>("");
-  // const [editingId, setEditingId] = useState<number | null>(null); //which todo is in “edit mode” (only one at a time).
-  // const [editingText, setEditingText] = useState<string>(""); //the draft text you’re typing for that todo.
-
-  // //the function does not return any value-> void
-  // const addTodo = (): void => {
-  //   if (newTask.trim() !== "") {
-  //     // a new object of type Todo is created with its properties
-  //     //  when there is a value in the input
-  //     const newTodo: Todo = {
-  //       id: Date.now(),
-  //       task: newTask,
-  //       completed: false,
-  //     };
-
-  //     // when the newTask has a value from the input
-  //     // we display it as an array with pervious values
-  //     setTodos([...todos, newTodo]);
-  //     setNewTask("");
-  //   }
-  // };
-
-  // function editTodo(todo: Todo) {
-  //   setEditingId(todo.id); // set the editingId to the current todo's id and enter edit mode line (76)
-  //   setEditingText(todo.task); // pre-fill the input with the current task text
-  // }
-  // // :todo -> means to keep the original value of todo.
-  // function saveEdit(id: number) {
-  //   setTodos((prevTodos) =>
-  //     prevTodos.map((todo) =>
-  //       todo.id === id ? { ...todo, task: editingText } : todo
-  //     )
-  //   );
-  //   setEditingId(null); // exit edit mode
-  //   setEditingText("");
-  // }
-
-  // function cancelEdit() {
-  //   setEditingId(null); // exit edit mode
-  //   setEditingText("");
-  // }
-
-  // const toggleTodo = (id: number): void => {
-  //   setTodos((prevTodos) =>
-  //     prevTodos.map((todo) =>
-  //       todo.id === id ? { ...todo, completed: !todo.completed } : todo
-  //     )
-  //   );
-  // };
-
-  // const deleteTodo = (id: number): void => {
-  //   setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
-  // };
 
   return (
     <div className="todo-list">

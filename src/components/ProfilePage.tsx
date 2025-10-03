@@ -44,7 +44,7 @@ const ProfilePage: React.FC = () => {
 export default ProfilePage;
 
 /**
- * const user = { name: "Ali", age: 30, email: "ali@test.com" };
+ * const user = { name: "john", age: 30, email: "john@test.com" };
 
 console.log(Object.keys(user));
 // 👉 ["name", "age", "email"]
@@ -52,9 +52,7 @@ console.log(Object.keys(user));
 Object.keys(user).map((objKey) => {
   console.log(objKey, ":", user[objKey]);
 });
-// 👉 name : Ali
+// 👉 name : john
 // 👉 age : 30
-// 👉 email : ali@test.com
-
-
+// 👉 email : john@test.com
  */

@@ -12,22 +12,22 @@ type Auth0ProviderWithNavigateProps = {
 const Auth0ProviderWithNavigate: React.FC<Auth0ProviderWithNavigateProps> = ({
   children,
 }) => {
-   //redirect users after they successfully log in or log out.
+  //redirect users after they successfully log in or log out.
   const navigate = useNavigate();
-    // Configuration values for Auth0
-  const domain = "dev-0bxtrbmeshry200x.us.auth0.com";
-  const clientId = "fwvVrxUvD3X72qxgbwOFftM9ib1BZtSb";
-  const redirectUri = "http://localhost:5173/callback";
+  // Configuration values for Auth0
+  const domain = import.meta.env.VITE_AUTH0_DOMAIN as string;
+  const clientId = import.meta.env.VITE_AUTH0_CLIENT_ID as string;
+  const redirectUri = import.meta.env.VITE_AUTH0_REDIRECT_URI as string;
 
-  // This function handles the redirect after a successful login. 
-  // Auth0 uses onRedirectCallback to define what happens once the 
+  // This function handles the redirect after a successful login.
+  // Auth0 uses onRedirectCallback to define what happens once the
   // user returns from the Auth0 login page.
   const onRedirectCallback = (appState: any) => {
     // If appState has a returnTo property, navigate to that; otherwise, stay on the current path.
     navigate((appState && appState.returnTo) || window.location.pathname);
   };
 
-    // Ensure that the necessary Auth0 configuration values are present.
+  // Ensure that the necessary Auth0 configuration values are present.
   if (!(domain && clientId && redirectUri)) {
     return null;
   }
@@ -36,7 +36,7 @@ const Auth0ProviderWithNavigate: React.FC<Auth0ProviderWithNavigateProps> = ({
     <Auth0Provider
       domain={domain}
       clientId={clientId}
-    // These parameters define what information is requested from Auth0 during the authentication process
+      // These parameters define what information is requested from Auth0 during the authentication process
       authorizationParams={{
         redirect_uri: redirectUri, // URL to which Auth0 will redirect after authentication
         scope: "openid profile email", // request access to the user's profile and email information
@@ -44,7 +44,7 @@ const Auth0ProviderWithNavigate: React.FC<Auth0ProviderWithNavigateProps> = ({
       onRedirectCallback={onRedirectCallback} // function to handle redirection after login
       cacheLocation="localstorage" //This setting tells Auth0 where to store the authentication tokens
     >
-       {children} {/*App.tsx */}
+      {children} {/*App.tsx */}
     </Auth0Provider>
   );
 };
